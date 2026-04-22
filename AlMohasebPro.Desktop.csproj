@@ -1,0 +1,47 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyTitle>المحاسب المحترف</AssemblyTitle>
+    <Product>المحاسب المحترف</Product>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3856.49" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\mp.png">
+      <Link>mp.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!--
+    PublishSingleFile does not reliably copy the full backend payload via Content items.
+    Copy the entire API publish folder next to the app so clients always get Edary.HttpApi.Host.exe + DLLs.
+  -->
+  <PropertyGroup>
+    <BackendSourceDir>$(MSBuildThisFileDirectory)..\publish</BackendSourceDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <BackendFiles Include="$(BackendSourceDir)\**\*" />
+  </ItemGroup>
+  <Target Name="CopyBackendAfterBuild" AfterTargets="Build">
+    <Copy SourceFiles="@(BackendFiles)"
+          DestinationFiles="@(BackendFiles->'$(OutputPath)backend\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyBackendAfterPublish" AfterTargets="Publish">
+    <Copy SourceFiles="@(BackendFiles)"
+          DestinationFiles="@(BackendFiles->'$(PublishDir)backend\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

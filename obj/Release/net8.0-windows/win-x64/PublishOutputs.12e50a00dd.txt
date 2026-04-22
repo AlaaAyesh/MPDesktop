@@ -1,0 +1,6 @@
+E:\ALMohasebPro\AlMohasebPro.Desktop\bin\Release\net8.0-windows\win-x64\publish\AlMohasebPro.Desktop.pdb
+E:\ALMohasebPro\AlMohasebPro.Desktop\bin\Release\net8.0-windows\win-x64\publish\mp.png
+E:\ALMohasebPro\AlMohasebPro.Desktop\bin\Release\net8.0-windows\win-x64\publish\Microsoft.Web.WebView2.Core.xml
+E:\ALMohasebPro\AlMohasebPro.Desktop\bin\Release\net8.0-windows\win-x64\publish\Microsoft.Web.WebView2.WinForms.xml
+E:\ALMohasebPro\AlMohasebPro.Desktop\bin\Release\net8.0-windows\win-x64\publish\Microsoft.Web.WebView2.Wpf.xml
+E:\ALMohasebPro\AlMohasebPro.Desktop\bin\Release\net8.0-windows\win-x64\publish\AlMohasebPro.Desktop.exe
